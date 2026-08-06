@@ -5,6 +5,7 @@ Revision history for Mojolicious-Plugin-Fondation-Workflow
         - add Workflow action
         - use Mojolicious::Plugin::Fondation::Schema::Result::Base
         - update tests
+        - update dependencies
 
 0.01      2026-07-12 17:51:20+02:00 Europe/Paris
         - Initial release

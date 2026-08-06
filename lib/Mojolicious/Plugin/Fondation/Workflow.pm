@@ -232,9 +232,6 @@ __END__
 
 =encoding UTF-8
 
-=head1 VERSION
-
-version 0.02
 
 =head1 SYNOPSIS
 
@@ -291,7 +288,7 @@ C<WorkflowHistory> gets a C<belongs_to> relation to C<User>
 =head2 Dependency graph
 
 Workflow declares NO hard dependencies (C<dependencies =E<gt> []>).
-Soft ordering: C<after =E<gt> ['Fondation::Model::DBIx::Async']>. 
+Soft ordering: C<after =E<gt> ['Fondation::Model::DBIx::Async']>.
 
 This means Workflow can boot without a database backend — essential for
 wizards like L<Fondation::Setup> that use C<Workflow::Persister::File>.

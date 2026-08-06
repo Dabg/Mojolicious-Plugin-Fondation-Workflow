@@ -2,6 +2,9 @@ Revision history for Mojolicious-Plugin-Fondation-Workflow
 
 {{$NEXT}}
         - delete NAME in POD
+        - add Workflow action
+        - use Mojolicious::Plugin::Fondation::Schema::Result::Base
+        - update tests
 
 0.01      2026-07-12 17:51:20+02:00 Europe/Paris
         - Initial release

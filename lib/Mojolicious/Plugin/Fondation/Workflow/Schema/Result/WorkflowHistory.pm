@@ -9,8 +9,9 @@ package Mojolicious::Plugin::Fondation::Workflow::Schema::Result::WorkflowHistor
 use strict;
 use warnings;
 
-use base 'DBIx::Class::Core';
+use base 'Mojolicious::Plugin::Fondation::Schema::Result::Base';
 
+__PACKAGE__->load_components(qw/Core/);
 __PACKAGE__->table('workflow_history');
 
 __PACKAGE__->add_columns(

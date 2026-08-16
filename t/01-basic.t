@@ -103,7 +103,18 @@ subtest 'Plugin loaded' => sub {
         'workflow helper registered';
 };
 
-# ── Test 2: Create workflow ─────────────────────────────────────────
+# ── Test 2: Persister gets driver UTF-8 options ─────────────────────
+
+subtest 'Persister UTF-8 options' => sub {
+    plan skip_all => 'DBI mode only' unless $needs_deploy;
+    require Workflow::Factory;
+    my $persister = Workflow::Factory->instance->get_persister('FondationWorkflow');
+    ok defined $persister, 'persister FondationWorkflow exists';
+    is $persister->options->{sqlite_unicode}, 1,
+        'persister DBI connect has sqlite_unicode enabled';
+};
+
+# ── Test 3: Create workflow ─────────────────────────────────────────
 
 subtest 'Create workflow' => sub {
     my $res = $t->post_ok('/test/create', json => { type => 'ticket' })

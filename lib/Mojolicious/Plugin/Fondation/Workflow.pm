@@ -117,6 +117,23 @@ sub register ($self, $app, $config) {
     }
 
     if ($persister_cfg->{dsn}) {
+        # Workflow::Persister::DBI (CPAN) accepts DBI connect attributes
+        # via 'options' — an ARRAYREF of { name => $attr, value => $val }
+        # (NOT a plain hash). Enable driver-level UTF-8 handling so
+        # accented text round-trips without mojibake, unless the
+        # application already configured the same attribute.
+        my $persister_options = [ @{ $persister_cfg->{options} // [] } ];
+        my %have = map { $_->{name} => 1 } @$persister_options;
+        my %driver_encoding = (
+            'sqlite' => 'sqlite_unicode',
+            'mysql'  => 'mysql_enable_utf8mb4',
+            'pg'     => 'pg_enable_utf8',
+        );
+        if (my ($driver) = ($persister_cfg->{dsn} // '') =~ /^dbi:([^:;]+)/i) {
+            my $attr = $driver_encoding{lc $driver};
+            push @$persister_options, { name => $attr, value => 1 }
+                if $attr && !$have{$attr};
+        }
         $factory->add_config(
             persister => {
                 name     => 'FondationWorkflow',
@@ -124,6 +141,7 @@ sub register ($self, $app, $config) {
                 dsn      => $persister_cfg->{dsn},
                 user     => $persister_cfg->{user}     || '',
                 password => $persister_cfg->{password} || '',
+                options  => $persister_options,
             },
         );
     } else {
